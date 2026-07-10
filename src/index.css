@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  /* Type */
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Ink surfaces */
+  --color-ink-950: #07090e;
+  --color-ink-900: #0b0e14;
+  --color-ink-800: #131722;
+  --color-ink-700: #1a1f2e;
+  --color-ink-600: #232838;
+  --color-ink-500: #2e3548;
+
+  /* Text */
+  --color-mist-100: #e8eaf0;
+  --color-mist-300: #b8bfd1;
+  --color-mist-500: #8b93a7;
+  --color-mist-700: #5b6377;
+
+  /* Signal accent (primary) */
+  --color-signal-400: #7d9cff;
+  --color-signal-500: #4c7cf0;
+  --color-signal-600: #3a63d1;
+
+  /* Amber accent (sparing use only) */
+  --color-amber-400: #f5c17a;
+  --color-amber-500: #f0a94c;
+
+  /* Success (used only for status dot / form success) */
+  --color-mint-500: #4cd6a0;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-ink-900);
+    color: var(--color-mist-100);
+    font-family: var(--font-body);
+  }
+
+  ::selection {
+    background-color: var(--color-signal-500);
+    color: var(--color-ink-950);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal-400);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-signal-400);
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: var(--color-signal-500);
+    color: var(--color-ink-950);
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+  }
+  .btn-primary:hover {
+    background-color: var(--color-signal-400);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: transparent;
+    color: var(--color-mist-100);
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--color-ink-500);
+    transition: border-color 0.2s ease, transform 0.15s ease;
+  }
+  .btn-secondary:hover {
+    border-color: var(--color-signal-400);
+    transform: translateY(-1px);
+  }
+}
