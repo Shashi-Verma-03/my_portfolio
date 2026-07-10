@@ -58,7 +58,7 @@ export const Hero = () => {
             Start a conversation <FaArrowRight size={14} />
           </a>
           <a href={contactInfo.resumeUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary">
-            Download résumé <FaDownload size={14} />
+            Download CV <FaDownload size={14} />
           </a>
         </div>
 
