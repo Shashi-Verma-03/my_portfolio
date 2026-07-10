@@ -43,7 +43,7 @@ export const Hero = () => {
         </div>
 
         <h1 className="font-display font-semibold text-4xl sm:text-5xl md:text-6xl text-mist-100 leading-[1.08] max-w-3xl">
-          Frontend engineering for products that can't afford to break.
+          Senior Software Engineer
         </h1>
 
         <p className="mt-6 text-lg text-mist-300 max-w-xl">
